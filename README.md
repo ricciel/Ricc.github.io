@@ -2,7 +2,7 @@
 
   <br />
   <p>
-    <sub>&nbsp;•&nbsp; JAKARTA, INDONESIA</sub>
+    <sub>&nbsp;&nbsp; JAKARTA, INDONESIA</sub>
   </p>
   <h1>RICHARD ADRIEL WONG</h1>
   <p>
