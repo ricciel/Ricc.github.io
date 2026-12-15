@@ -76,8 +76,8 @@
                 <a href="#experience" class="hover:text-gold transition-colors">Experience</a>
                 <a href="#contact" class="hover:text-gold transition-colors">Contact</a>
             </div>
-            <a href="CV Richard Adriel.pdf" download class="text-xs tracking-[0.15em] uppercase border border-gold/50 text-gold px-4 py-2 hover:bg-gold hover:text-obsidian transition-all duration-300">
-                Download CV
+            <a href="https://wa.me/6285161141250" target="_blank" class="text-xs tracking-[0.15em] uppercase border border-gold/50 text-gold px-4 py-2 hover:bg-gold hover:text-obsidian transition-all duration-300">
+                Inquire Now
             </a>
         </div>
     </nav>
@@ -102,8 +102,8 @@
                 <a href="#works" class="w-full sm:w-auto px-8 py-3.5 bg-gold text-obsidian text-xs font-semibold tracking-[0.2em] uppercase hover:bg-ivory transition-colors duration-300">
                     Explore Portfolio
                 </a>
-                <a href="PORT (2).pdf" target="_blank" class="w-full sm:w-auto px-8 py-3.5 border border-white/20 text-ivory text-xs tracking-[0.2em] uppercase hover:border-gold hover:text-gold transition-colors duration-300">
-                    Full PDF Monograph
+                <a href="#contact" class="w-full sm:w-auto px-8 py-3.5 border border-white/20 text-ivory text-xs tracking-[0.2em] uppercase hover:border-gold hover:text-gold transition-colors duration-300">
+                    Get In Touch
                 </a>
             </div>
         </div>
@@ -154,90 +154,110 @@
                     <h2 class="font-serif text-3xl md:text-5xl font-normal">Curated Archive</h2>
                 </div>
                 <div class="flex flex-wrap gap-2 mt-6 md:mt-0" id="filter-buttons">
-                    <button onclick="filterWorks('all')" class="filter-btn active px-4 py-1.5 text-xs tracking-widest uppercase border border-gold bg-gold text-obsidian">All</button>
-                    <button onclick="filterWorks('branding')" class="filter-btn px-4 py-1.5 text-xs tracking-widest uppercase border border-white/15 text-ash hover:border-gold hover:text-gold transition">Branding</button>
-                    <button onclick="filterWorks('campaign')" class="filter-btn px-4 py-1.5 text-xs tracking-widest uppercase border border-white/15 text-ash hover:border-gold hover:text-gold transition">Key Visuals</button>
-                    <button onclick="filterWorks('photography')" class="filter-btn px-4 py-1.5 text-xs tracking-widest uppercase border border-white/15 text-ash hover:border-gold hover:text-gold transition">Photography</button>
+                    <button onclick="filterWorks('all', this)" class="filter-btn active px-4 py-1.5 text-xs tracking-widest uppercase border border-gold bg-gold text-obsidian">All</button>
+                    <button onclick="filterWorks('branding', this)" class="filter-btn px-4 py-1.5 text-xs tracking-widest uppercase border border-white/15 text-ash hover:border-gold hover:text-gold transition">Branding</button>
+                    <button onclick="filterWorks('campaign', this)" class="filter-btn px-4 py-1.5 text-xs tracking-widest uppercase border border-white/15 text-ash hover:border-gold hover:text-gold transition">Key Visuals</button>
+                    <button onclick="filterWorks('photography', this)" class="filter-btn px-4 py-1.5 text-xs tracking-widest uppercase border border-white/15 text-ash hover:border-gold hover:text-gold transition">Photography</button>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="works-grid">
                 <!-- Project 1 -->
-                <article class="luxury-card p-8 flex flex-col justify-between work-item" data-category="branding">
+                <article class="luxury-card overflow-hidden flex flex-col justify-between work-item" data-category="branding">
                     <div>
-                        <div class="flex justify-between items-center mb-6">
-                            <span class="text-[11px] tracking-[0.2em] uppercase text-gold">Brand Identity & Merch</span>
-                            <span class="text-xs text-ash font-serif italic">2025</span>
+                        <div class="h-64 overflow-hidden bg-surface border-b border-white/5">
+                            <img src="assets/the-first-dawn.png" alt="The First Dawn" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700">
                         </div>
-                        <h3 class="font-serif text-2xl md:text-3xl mb-4 text-ivory">The First Dawn — Vanguard Generation</h3>
-                        <p class="text-sm text-ash font-light leading-relaxed mb-6">
-                            End-to-end graduation branding and commemorative merchandise suite for Ma'had At-Tadzkir Nur Ghazali (Class of 2025). Crafted luxury black-and-gold invitation cards, custom canvas tote bags, and ceramic mugs embodying cohort unity and prestige.
-                        </p>
+                        <div class="p-8">
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="text-[11px] tracking-[0.2em] uppercase text-gold">Brand Identity & Merch</span>
+                                <span class="text-xs text-ash font-serif italic">2025</span>
+                            </div>
+                            <h3 class="font-serif text-2xl md:text-3xl mb-3 text-ivory">The First Dawn — Vanguard Generation</h3>
+                            <p class="text-sm text-ash font-light leading-relaxed">
+                                End-to-end graduation branding and commemorative merchandise suite for Ma'had At-Tadzkir Nur Ghazali (Class of 2025). Luxury black-and-gold invitation cards, custom canvas tote bags, and ceramic mugs.
+                            </p>
+                        </div>
                     </div>
-                    <div class="pt-6 border-t border-white/5 flex justify-between items-center">
+                    <div class="px-8 pb-8 pt-4 border-t border-white/5 flex justify-between items-center">
                         <span class="text-[11px] tracking-wider uppercase text-ivory/60">Print &bull; Packaging &bull; Typography</span>
-                        <button onclick="openModal('The First Dawn — Vanguard Generation', 'Brand Identity & Commemorative Merchandise (2025)', 'Designed as appreciation gifts for honorable guests and graduates of Class of 2025 at Ma\'had At-Tadzkir Nur Ghazali. Included gold-foil style black invitation cards, custom tote bags, and ceramic mugs reflecting six years of collective resilience and achievement.')" class="text-xs tracking-[0.15em] uppercase text-gold hover:underline">
-                            Case Details &rarr;
+                        <button onclick="openModal('The First Dawn — Vanguard Generation', 'Brand Identity & Commemorative Merchandise (2025)', 'Designed as appreciation gifts for honorable guests and graduates of Class of 2025 at Ma\'had At-Tadzkir Nur Ghazali. Included gold-foil style black invitation cards, custom tote bags, and ceramic mugs reflecting six years of collective resilience and achievement.', 'assets/the-first-dawn.png')" class="text-xs tracking-[0.15em] uppercase text-gold hover:underline">
+                            Inspect &rarr;
                         </button>
                     </div>
                 </article>
 
                 <!-- Project 2 -->
-                <article class="luxury-card p-8 flex flex-col justify-between work-item" data-category="campaign">
+                <article class="luxury-card overflow-hidden flex flex-col justify-between work-item" data-category="campaign">
                     <div>
-                        <div class="flex justify-between items-center mb-6">
-                            <span class="text-[11px] tracking-[0.2em] uppercase text-gold">Key Visual & Digital Manipulation</span>
-                            <span class="text-xs text-ash font-serif italic">2024 – 2025</span>
+                        <div class="h-64 overflow-hidden bg-surface border-b border-white/5">
+                            <img src="assets/lentera-festival.png" alt="Lentera Festival VIXXI" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700">
                         </div>
-                        <h3 class="font-serif text-2xl md:text-3xl mb-4 text-ivory">Lentera Festival VIXXI & Event Series</h3>
-                        <p class="text-sm text-ash font-light leading-relaxed mb-6">
-                            Lead visual direction and promotional poster campaigns for major institutional festivals, sports championships (Valor), and cultural assemblies. Built with dynamic photo compositing, gold-textured typography, and multi-platform social assets.
-                        </p>
+                        <div class="p-8">
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="text-[11px] tracking-[0.2em] uppercase text-gold">Key Visual & Digital Manipulation</span>
+                                <span class="text-xs text-ash font-serif italic">2024 – 2025</span>
+                            </div>
+                            <h3 class="font-serif text-2xl md:text-3xl mb-3 text-ivory">Lentera Festival VIXXI & Event Series</h3>
+                            <p class="text-sm text-ash font-light leading-relaxed">
+                                Lead visual direction and promotional poster campaigns for major institutional festivals, sports championships (Valor), and cultural assemblies with dynamic photo compositing.
+                            </p>
+                        </div>
                     </div>
-                    <div class="pt-6 border-t border-white/5 flex justify-between items-center">
+                    <div class="px-8 pb-8 pt-4 border-t border-white/5 flex justify-between items-center">
                         <span class="text-[11px] tracking-wider uppercase text-ivory/60">Photoshop &bull; Compositing &bull; Campaign</span>
-                        <button onclick="openModal('Lentera Festival VIXXI & Event Series', 'Lead Key Visual & Promotional Direction (2024–2025)', 'Comprehensive poster and digital campaign series covering Lentera Festival VIXXI, Valor Sports Competition, Jejak Juang Persaudaraan, and seasonal institutional announcements. Engineered for maximum visual impact across print banners and social feeds.')" class="text-xs tracking-[0.15em] uppercase text-gold hover:underline">
-                            Case Details &rarr;
+                        <button onclick="openModal('Lentera Festival VIXXI & Event Series', 'Lead Key Visual & Promotional Direction (2024–2025)', 'Comprehensive poster and digital campaign series covering Lentera Festival VIXXI, Valor Sports Competition, Jejak Juang Persaudaraan, and seasonal institutional announcements. Engineered for maximum visual impact across print banners and social feeds.', 'assets/lentera-festival.png')" class="text-xs tracking-[0.15em] uppercase text-gold hover:underline">
+                            Inspect &rarr;
                         </button>
                     </div>
                 </article>
 
                 <!-- Project 3 -->
-                <article class="luxury-card p-8 flex flex-col justify-between work-item" data-category="branding">
+                <article class="luxury-card overflow-hidden flex flex-col justify-between work-item" data-category="branding">
                     <div>
-                        <div class="flex justify-between items-center mb-6">
-                            <span class="text-[11px] tracking-[0.2em] uppercase text-gold">Commercial Packaging</span>
-                            <span class="text-xs text-ash font-serif italic">2025</span>
+                        <div class="h-64 overflow-hidden bg-surface border-b border-white/5">
+                            <img src="assets/catfish-packaging.png" alt="Premium Catfish Powder" class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700">
                         </div>
-                        <h3 class="font-serif text-2xl md:text-3xl mb-4 text-ivory">Premium Catfish Powder — Retail Pouch</h3>
-                        <p class="text-sm text-ash font-light leading-relaxed mb-6">
-                            Commercial 250g pouch packaging concept for a hygienic, high-protein nutritional food product. Balanced clear industrial product communication with gold-accented retail shelf appeal.
-                        </p>
+                        <div class="p-8">
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="text-[11px] tracking-[0.2em] uppercase text-gold">Commercial Packaging</span>
+                                <span class="text-xs text-ash font-serif italic">2025</span>
+                            </div>
+                            <h3 class="font-serif text-2xl md:text-3xl mb-3 text-ivory">Premium Catfish Powder — Retail Pouch</h3>
+                            <p class="text-sm text-ash font-light leading-relaxed">
+                                Commercial 250g pouch packaging concept for a hygienic, high-protein nutritional food product. Balanced clear industrial legibility with gold-accented retail shelf appeal.
+                            </p>
+                        </div>
                     </div>
-                    <div class="pt-6 border-t border-white/5 flex justify-between items-center">
+                    <div class="px-8 pb-8 pt-4 border-t border-white/5 flex justify-between items-center">
                         <span class="text-[11px] tracking-wider uppercase text-ivory/60">Product Mockup &bull; Retail Design</span>
-                        <button onclick="openModal('Premium Catfish Powder — Retail Pouch', 'Commercial Packaging Concept (250g)', 'Designed a retail-ready stand-up pouch emphasizing hygiene, high protein content, and nutritional versatility, elevated with a gold-tier brand badge to position the product in premium consumer segments.')" class="text-xs tracking-[0.15em] uppercase text-gold hover:underline">
-                            Case Details &rarr;
+                        <button onclick="openModal('Premium Catfish Powder — Retail Pouch', 'Commercial Packaging Concept (250g)', 'Designed a retail-ready stand-up pouch emphasizing hygiene, high protein content, and nutritional versatility, elevated with a gold-tier brand badge to position the product in premium consumer segments.', 'assets/catfish-packaging.png')" class="text-xs tracking-[0.15em] uppercase text-gold hover:underline">
+                            Inspect &rarr;
                         </button>
                     </div>
                 </article>
 
                 <!-- Project 4 -->
-                <article class="luxury-card p-8 flex flex-col justify-between work-item" data-category="photography">
+                <article class="luxury-card overflow-hidden flex flex-col justify-between work-item" data-category="photography">
                     <div>
-                        <div class="flex justify-between items-center mb-6">
-                            <span class="text-[11px] tracking-[0.2em] uppercase text-gold">Visual Journalism & Color Grading</span>
-                            <span class="text-xs text-ash font-serif italic">2023 – 2026</span>
+                        <div class="h-64 overflow-hidden bg-surface border-b border-white/5">
+                            <img src="assets/stage-archive.png" alt="Stage and Cultural Archive" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700">
                         </div>
-                        <h3 class="font-serif text-2xl md:text-3xl mb-4 text-ivory">Stage, Cultural & Documentary Archive</h3>
-                        <p class="text-sm text-ash font-light leading-relaxed mb-6">
-                            Curated event photography and multi-frame editorial layouts documenting theatrical performances, traditional arts, and formal institutional ceremonies across Pondok Pesantren Rafah and At-Tadzkir.
-                        </p>
+                        <div class="p-8">
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="text-[11px] tracking-[0.2em] uppercase text-gold">Visual Journalism & Color Grading</span>
+                                <span class="text-xs text-ash font-serif italic">2023 – 2026</span>
+                            </div>
+                            <h3 class="font-serif text-2xl md:text-3xl mb-3 text-ivory">Stage, Cultural & Documentary Archive</h3>
+                            <p class="text-sm text-ash font-light leading-relaxed">
+                                Curated event photography and multi-frame editorial layouts documenting theatrical performances, traditional arts, and formal institutional ceremonies across Rafah and At-Tadzkir.
+                            </p>
+                        </div>
                     </div>
-                    <div class="pt-6 border-t border-white/5 flex justify-between items-center">
+                    <div class="px-8 pb-8 pt-4 border-t border-white/5 flex justify-between items-center">
                         <span class="text-[11px] tracking-wider uppercase text-ivory/60">Lightroom &bull; Premiere Pro &bull; Curation</span>
-                        <button onclick="openModal('Stage, Cultural & Documentary Archive', 'Event Photography & Visual Documentation (2023–2026)', 'Directed photo and video coverage for large-scale stage productions, traditional dance performances, and academic milestones. Post-processed in Adobe Lightroom with cohesive cinematic color grading for official publications.')" class="text-xs tracking-[0.15em] uppercase text-gold hover:underline">
-                            Case Details &rarr;
+                        <button onclick="openModal('Stage, Cultural & Documentary Archive', 'Event Photography & Visual Documentation (2023–2026)', 'Directed photo and video coverage for large-scale stage productions, traditional dance performances, and academic milestones. Post-processed in Adobe Lightroom with cohesive cinematic color grading for official publications.', 'assets/stage-archive.png')" class="text-xs tracking-[0.15em] uppercase text-gold hover:underline">
+                            Inspect &rarr;
                         </button>
                     </div>
                 </article>
@@ -315,25 +335,25 @@
     </footer>
 
     <!-- Case Detail Modal -->
-    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-6 modal-backdrop">
-        <div class="bg-charcoal border border-gold/40 max-w-lg w-full p-8 relative">
-            <button onclick="closeModal()" class="absolute top-6 right-6 text-ash hover:text-gold text-xl">&times;</button>
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-6 modal-backdrop" onclick="if(event.target===this) closeModal()">
+        <div class="bg-charcoal border border-gold/40 max-w-2xl w-full p-6 md:p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal()" class="absolute top-5 right-5 text-ash hover:text-gold text-2xl leading-none">&times;</button>
             <span id="modal-sub" class="text-[11px] tracking-[0.2em] uppercase text-gold block mb-2"></span>
-            <h3 id="modal-title" class="font-serif text-3xl text-ivory mb-4"></h3>
-            <p id="modal-desc" class="text-sm text-ivory/80 font-light leading-relaxed mb-8"></p>
-            <div class="flex justify-between items-center pt-4 border-t border-white/10">
-                <a href="PORT (2).pdf" target="_blank" class="text-xs tracking-[0.15em] uppercase text-gold hover:underline">
-                    View Visuals in PDF &rarr;
-                </a>
-                <button onclick="closeModal()" class="px-5 py-2 border border-white/20 text-xs uppercase tracking-widest hover:border-gold">
-                    Close
+            <h3 id="modal-title" class="font-serif text-2xl md:text-3xl text-ivory mb-4"></h3>
+            <div class="mb-5 border border-white/10 overflow-hidden bg-obsidian">
+                <img id="modal-img" src="" alt="Preview" class="w-full max-h-80 object-contain mx-auto">
+            </div>
+            <p id="modal-desc" class="text-sm text-ivory/80 font-light leading-relaxed mb-6"></p>
+            <div class="flex justify-end pt-4 border-t border-white/10">
+                <button onclick="closeModal()" class="px-6 py-2 border border-gold/50 text-gold text-xs uppercase tracking-widest hover:bg-gold hover:text-obsidian transition">
+                    Close Preview
                 </button>
             </div>
         </div>
     </div>
 
     <script>
-        function filterWorks(category) {
+        function filterWorks(category, btnEl) {
             const items = document.querySelectorAll('.work-item');
             const buttons = document.querySelectorAll('.filter-btn');
 
@@ -341,8 +361,8 @@
                 btn.classList.remove('bg-gold', 'text-obsidian', 'border-gold');
                 btn.classList.add('border-white/15', 'text-ash');
             });
-            event.target.classList.add('bg-gold', 'text-obsidian', 'border-gold');
-            event.target.classList.remove('border-white/15', 'text-ash');
+            btnEl.classList.add('bg-gold', 'text-obsidian', 'border-gold');
+            btnEl.classList.remove('border-white/15', 'text-ash');
 
             items.forEach(item => {
                 if (category === 'all' || item.dataset.category === category) {
@@ -353,10 +373,11 @@
             });
         }
 
-        function openModal(title, sub, desc) {
+        function openModal(title, sub, desc, imgSrc) {
             document.getElementById('modal-title').textContent = title;
             document.getElementById('modal-sub').textContent = sub;
             document.getElementById('modal-desc').textContent = desc;
+            document.getElementById('modal-img').src = imgSrc;
             const modal = document.getElementById('project-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
