@@ -1,132 +1,372 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Richard Adriel — creative mind, business vision. Personal portfolio.">
-<meta name="theme-color" content="#090909">
-<title>Richard Adriel — Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#090909;--panel:#121212;--text:#f4f1e9;--muted:#aaa69c;--gold:#c9a45c;--line:rgba(201,164,92,.24);--max:1100px}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
-body{margin:0;background:radial-gradient(ellipse at 80% 0%,rgba(201,164,92,.09),transparent 34%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.7}
-a{color:inherit;text-decoration:none}
-.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
-.nav{position:sticky;top:0;z-index:5;background:#090909df;backdrop-filter:blur(15px);border-bottom:1px solid #ffffff12}
-.navin{height:72px;display:flex;align-items:center;justify-content:space-between}
-.brand{font:800 17px Manrope;letter-spacing:.12em}
-.brand span,h1 em,.eyebrow,.num{color:var(--gold)}
-.links{display:flex;gap:25px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#c9c5bc}
-.links a:hover{color:var(--gold)}
-button{background:transparent;color:var(--gold);border:1px solid var(--line);padding:8px 13px;cursor:pointer}
-.hero{min-height:640px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:65px;padding:80px 0}
-.eyebrow,.num{font-size:11px;font-weight:700;letter-spacing:.23em;text-transform:uppercase}
-h1{font:800 clamp(52px,8vw,88px)/1.03 Manrope;letter-spacing:-.065em;margin:20px 0}
-h1 em{font-style:normal}
-.lead{color:#c2beb5;max-width:570px;font-size:17px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.btn{display:inline-block;padding:12px 19px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.primary{background:var(--gold);color:#111}
-.secondary{border:1px solid var(--line)}
-.hero-card{height:390px;border:1px solid var(--line);background:linear-gradient(145deg,#1a1711,#0d0d0d);display:grid;place-items:center;position:relative;overflow:hidden}
-.hero-card:before,.hero-card:after{content:"";position:absolute;border:1px solid #c9a45c33;border-radius:50%;width:320px;height:320px}
-.hero-card:after{width:245px;height:245px}
-.portrait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;z-index:1}
-.hero-card:has(.portrait):before,.hero-card:has(.portrait):after{display:none}
-.hero-card:has(.portrait) .card-label{z-index:3;color:#fff;text-shadow:0 1px 8px #000}
-.card-label{position:absolute;bottom:18px;left:20px;right:20px;display:flex;justify-content:space-between;color:#aaa18f;font-size:10px;letter-spacing:.13em;text-transform:uppercase}
-section{padding:82px 0;border-top:1px solid #ffffff10}
-.head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:35px}
-.head h2,.contact h2{font:700 clamp(32px,5vw,47px)/1.12 Manrope;letter-spacing:-.04em;margin:9px 0}
-.note{color:var(--muted);max-width:390px;font-size:13px}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:60px}
-.copy{color:#c4c0b8;font-size:15px}
-.quote{border-left:2px solid var(--gold);padding-left:20px;font:600 20px Manrope;margin-top:25px}
-.facts,.cards,.timeline{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.fact,.tile,.experience{background:var(--panel);border:1px solid #ffffff12;padding:22px}
-.fact b{display:block;color:var(--gold);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
-.fact span,.tile p,.experience p{font-size:13px;color:var(--muted)}
-.cards{grid-template-columns:repeat(3,1fr)}
-.tile{min-height:190px;transition:.2s}
-.tile:hover{border-color:var(--line);transform:translateY(-3px)}
-.tile .icon{color:var(--gold);font-size:20px}
-.tile h3,.experience h3{font:700 17px Manrope;margin:12px 0 6px}
-.project{display:grid;grid-template-columns:55px 1fr 1.2fr;gap:20px;padding:23px 0;border-top:1px solid #ffffff17}
-.project:last-child{border-bottom:1px solid #ffffff17}
-.project b{color:var(--gold)}
-.project h3{margin:0;font:700 18px Manrope}
-.project small{color:var(--gold);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
-.project p{margin:0;color:var(--muted);font-size:13px}
-.experience .date{color:var(--gold);font-size:11px}
-.skills{display:flex;flex-wrap:wrap;gap:9px}
-.skill{border:1px solid var(--line);padding:8px 12px;color:#d4c9b5;font-size:12px}
-.contact{border:1px solid var(--line);padding:clamp(25px,5vw,55px);background:linear-gradient(120deg,#c9a45c19,transparent 70%);display:flex;justify-content:space-between;align-items:center;gap:25px}
-.contact p{max-width:520px;color:var(--muted)}
-footer{padding:25px 0;color:#777166;font-size:11px}
-.foot{display:flex;justify-content:space-between;gap:20px}
-@media(max-width:760px){.links{gap:12px;font-size:9px}.hero{grid-template-columns:1fr;gap:35px;padding:65px 0}.hero-card{height:280px}.about{grid-template-columns:1fr;gap:25px}.cards{grid-template-columns:1fr 1fr}.head{display:block}.note{margin-top:12px}.contact{display:block}.contact .btn{margin-top:12px}}
-@media(max-width:520px){.links{display:none}.cards,.facts,.timeline{grid-template-columns:1fr}.project{grid-template-columns:35px 1fr}.project p{grid-column:2}.foot{display:block}.foot span{display:block;margin-top:7px}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Richard Adriel Wong — Creative Strategist & Visual Designer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0A0A0A',
+                        charcoal: '#121212',
+                        surface: '#181818',
+                        gold: '#D4AF37',
+                        goldMuted: '#9E822B',
+                        ivory: '#F5F3EE',
+                        ash: '#8E8E93'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A0A0A;
+            color: #F5F3EE;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #9E822B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-nav {
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+        .luxury-card {
+            background: #121212;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .luxury-card:hover {
+            border-color: rgba(212, 175, 55, 0.45);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+        }
+        .modal-backdrop {
+            background: rgba(5, 5, 5, 0.92);
+            backdrop-filter: blur(8px);
+        }
+    </style>
 </head>
-<body>
-<header class="nav"><div class="wrap navin">
-<a class="brand" href="#home">R<span>.</span>A</a>
-<nav class="links"><a href="#about">About</a><a href="#focus">Focus</a><a href="#work">Learning</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
-<button id="lang" type="button">ID / EN</button>
-</div></header>
-<main>
-<div class="wrap hero" id="home">
-<div>
-<div class="eyebrow" data-en="PERSONAL PORTFOLIO · 2026" data-id="PORTOFOLIO PERSONAL · 2026">PERSONAL PORTFOLIO · 2026</div>
-<h1>Richard<br><em>Adriel.</em></h1>
-<p class="lead" data-en="Creative mind. Business vision. Exploring the intersection of visual creativity, digital innovation, and business — turning ideas into meaningful work." data-id="Pikiran kreatif. Visi bisnis. Mengeksplorasi perpaduan kreativitas visual, inovasi digital, dan bisnis — mengubah ide menjadi karya yang bermakna.">Creative mind. Business vision. Exploring the intersection of visual creativity, digital innovation, and business — turning ideas into meaningful work.</p>
-<div class="actions"><a class="btn primary" href="#work" data-en="Explore my learning ↗" data-id="Jelajahi pembelajaran ↗">Explore my learning ↗</a><a class="btn secondary" href="#about" data-en="Get to know me" data-id="Kenali saya">Get to know me</a></div>
-</div>
-<div class="hero-card"><img class="portrait" src="foto.jpg" alt="Richard Adriel"><div class="card-label"><span>Richard Adriel</span><span>Creative · Business · Digital</span></div></div>
-</div>
+<body class="antialiased selection:bg-gold selection:text-obsidian">
 
-<section id="about"><div class="wrap">
-<div class="head"><div><div class="num">01 / ABOUT</div><h2 data-en="A little about me." data-id="Sedikit tentang saya.">A little about me.</h2></div><p class="note" data-en="A curious learner interested in creating, organizing, and building things with purpose." data-id="Pembelajar yang tertarik menciptakan, mengelola, dan membangun sesuatu yang memiliki tujuan.">A curious learner interested in creating, organizing, and building things with purpose.</p></div>
-<div class="about"><div><p class="copy" data-en="I'm Richard Adriel, a Management student at MNC University with interests in business, creative work, and digital technology. I enjoy exploring ideas through visual communication, content creation, organizational projects, and business development. I believe good work comes from curiosity, consistency, collaboration, and the willingness to keep learning." data-id="Saya Richard Adriel, mahasiswa Manajemen di MNC University yang memiliki ketertarikan pada bisnis, dunia kreatif, dan teknologi digital. Saya senang mengeksplorasi ide melalui komunikasi visual, pembuatan konten, proyek organisasi, dan pengembangan bisnis. Saya percaya karya yang baik lahir dari rasa ingin tahu, konsistensi, kolaborasi, dan kemauan untuk terus belajar.">I'm Richard Adriel, a Management student at MNC University with interests in business, creative work, and digital technology. I enjoy exploring ideas through visual communication, content creation, organizational projects, and business development. I believe good work comes from curiosity, consistency, collaboration, and the willingness to keep learning.</p><div class="quote" data-en="Stay curious. Build with purpose. Keep moving forward." data-id="Terus ingin tahu. Berkarya dengan tujuan. Terus melangkah.">Stay curious. Build with purpose. Keep moving forward.</div></div>
-<div class="facts"><div class="fact"><b>Based in</b><span>Indonesia</span></div><div class="fact"><b>Current chapter</b><span>Management Student · MNC University</span></div><div class="fact"><b>Interests</b><span>Creative · Business · Digital</span></div><div class="fact"><b>Mindset</b><span>Learn · Create · Contribute</span></div></div></div>
-</div></section>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-nav">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="font-serif text-xl tracking-[0.2em] uppercase text-ivory font-semibold">
+                R.A.W<span class="text-gold">.</span>
+            </a>
+            <div class="hidden md:flex space-x-8 text-xs tracking-[0.18em] uppercase text-ash">
+                <a href="#about" class="hover:text-gold transition-colors">Profile</a>
+                <a href="#works" class="hover:text-gold transition-colors">Selected Works</a>
+                <a href="#experience" class="hover:text-gold transition-colors">Experience</a>
+                <a href="#contact" class="hover:text-gold transition-colors">Contact</a>
+            </div>
+            <a href="CV Richard Adriel.pdf" download class="text-xs tracking-[0.15em] uppercase border border-gold/50 text-gold px-4 py-2 hover:bg-gold hover:text-obsidian transition-all duration-300">
+                Download CV
+            </a>
+        </div>
+    </nav>
 
-<section id="focus"><div class="wrap">
-<div class="head"><div><div class="num">02 / FOCUS</div><h2 data-en="Where my interests meet." data-id="Titik temu ketertarikan saya.">Where my interests meet.</h2></div><p class="note" data-en="A hybrid direction combining creative thinking, business perspective, and digital execution." data-id="Arah hybrid yang menggabungkan pola pikir kreatif, perspektif bisnis, dan eksekusi digital.">A hybrid direction combining creative thinking, business perspective, and digital execution.</p></div>
-<div class="cards"><article class="tile"><div class="icon">✳</div><h3>Creative & Visual</h3><p>Visual communication, graphic design, content creation, and storytelling through design.</p></article><article class="tile"><div class="icon">↗</div><h3>Business & Strategy</h3><p>Entrepreneurial thinking, project planning, sponsorship, and turning ideas into practical initiatives.</p></article><article class="tile"><div class="icon">⌘</div><h3>Digital & Technology</h3><p>Digital platforms, web experiences, productivity tools, and learning new technologies.</p></article></div>
-</div></section>
+    <!-- Hero Section -->
+    <header class="min-h-screen flex items-center justify-center relative px-6 pt-20">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.06)_0%,transparent_65%)] pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto text-center z-10">
+            <p class="text-xs md:text-sm tracking-[0.35em] uppercase text-gold mb-6">
+                Jakarta, Indonesia &nbsp;&bull;&nbsp; Est. 2025
+            </p>
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-normal tracking-tight leading-[1.05] mb-6">
+                Richard Adriel <span class="italic gold-gradient">Wong</span>
+            </h1>
+            <p class="text-xs md:text-sm tracking-[0.25em] uppercase text-ash mb-8">
+                Creative Strategist &nbsp;|&nbsp; Visual Designer &nbsp;|&nbsp; Management
+            </p>
+            <p class="font-serif italic text-xl md:text-2xl text-ivory/80 max-w-2xl mx-auto leading-relaxed mb-12">
+                "Transforming ideas into meaningful visual experiences—where structured management meets high-impact visual storytelling."
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#works" class="w-full sm:w-auto px-8 py-3.5 bg-gold text-obsidian text-xs font-semibold tracking-[0.2em] uppercase hover:bg-ivory transition-colors duration-300">
+                    Explore Portfolio
+                </a>
+                <a href="PORT (2).pdf" target="_blank" class="w-full sm:w-auto px-8 py-3.5 border border-white/20 text-ivory text-xs tracking-[0.2em] uppercase hover:border-gold hover:text-gold transition-colors duration-300">
+                    Full PDF Monograph
+                </a>
+            </div>
+        </div>
+    </header>
 
-<!-- Updated section: My Learning Subject. Keep id="work" so existing #work links continue to work. -->
-<section id="work"><div class="wrap">
-<div class="head"><div><div class="num">03 / MY LEARNING SUBJECT</div><h2 data-en="My Learning Subject." data-id="Mata Kuliah Saya.">My Learning Subject.</h2></div><p class="note" data-en="A look at the subjects I am currently exploring as a Management student at MNC University." data-id="Gambaran mata kuliah yang sedang saya pelajari sebagai mahasiswa Manajemen di MNC University.">A look at the subjects I am currently exploring as a Management student at MNC University.</p></div>
-<div class="project"><b>01</b><div><h3 data-en="Data Literacy and Digital Technology" data-id="Literasi Data dan Teknologi Digital">Data Literacy and Digital Technology</h3><small>DATA · DIGITAL TECHNOLOGY</small></div><p data-en="Learning to understand data, develop digital literacy, and recognize how technology supports information and decision-making." data-id="Mempelajari pemahaman data, meningkatkan literasi digital, serta mengenali peran teknologi dalam pengolahan informasi dan pengambilan keputusan.">Learning to understand data, develop digital literacy, and recognize how technology supports information and decision-making.</p></div>
-<div class="project"><b>02</b><div><h3 data-en="Introduction to Economics" data-id="Pengantar Ilmu Ekonomi">Introduction to Economics</h3><small>ECONOMICS · BUSINESS</small></div><p data-en="Exploring basic economic concepts, including needs, scarcity, market activity, and how individuals and businesses make economic choices." data-id="Mengeksplorasi konsep dasar ekonomi, termasuk kebutuhan, kelangkaan, aktivitas pasar, serta cara individu dan perusahaan mengambil keputusan ekonomi.">Exploring basic economic concepts, including needs, scarcity, market activity, and how individuals and businesses make economic choices.</p></div>
-<div class="project"><b>03</b><div><h3 data-en="Business Mathematics" data-id="Matematika Bisnis">Business Mathematics</h3><small>MATHEMATICS · BUSINESS ANALYSIS</small></div><p data-en="Applying mathematical concepts to business situations, calculations, and quantitative problem-solving." data-id="Menerapkan konsep matematika dalam situasi bisnis, perhitungan, dan penyelesaian masalah secara kuantitatif.">Applying mathematical concepts to business situations, calculations, and quantitative problem-solving.</p></div>
-</div></section>
+    <!-- Executive Profile -->
+    <section id="about" class="py-24 px-6 border-t border-white/5">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div class="lg:col-span-4">
+                <span class="text-xs tracking-[0.25em] uppercase text-gold block mb-3">01 / Profile</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-normal">Discipline Meets<br><span class="italic text-ash">Visual Craft.</span></h2>
+            </div>
+            <div class="lg:col-span-8 space-y-6 text-ivory/80 font-light leading-relaxed text-base md:text-lg">
+                <p>
+                    A multidisciplinary creative and management-driven individual based in Jakarta. Experienced in leading media production, institutional branding, event visual direction, and organizational leadership.
+                </p>
+                <p>
+                    Through graphic design, video editing, and visual documentation, every piece is engineered to be more than surface aesthetics—built with discipline, detail, and strategic clarity to communicate messages effectively and leave a lasting impression.
+                </p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 border-t border-white/10">
+                    <div>
+                        <span class="block font-serif text-2xl text-gold">Ps / Lr / Pr</span>
+                        <span class="text-xs tracking-wider uppercase text-ash">Adobe Suite</span>
+                    </div>
+                    <div>
+                        <span class="block font-serif text-2xl text-gold">Branding</span>
+                        <span class="text-xs tracking-wider uppercase text-ash">Identity & Print</span>
+                    </div>
+                    <div>
+                        <span class="block font-serif text-2xl text-gold">3 Languages</span>
+                        <span class="text-xs tracking-wider uppercase text-ash">ID / EN / AR</span>
+                    </div>
+                    <div>
+                        <span class="block font-serif text-2xl text-gold">Leadership</span>
+                        <span class="text-xs tracking-wider uppercase text-ash">Media & Operations</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<section id="experience"><div class="wrap">
-<div class="head"><div><div class="num">04 / EXPERIENCE</div><h2 data-en="Learning by doing." data-id="Belajar melalui pengalaman.">Learning by doing.</h2></div><p class="note" data-en="Experiences shaping my communication, teamwork, and problem-solving approach." data-id="Pengalaman yang membentuk cara saya berkomunikasi, bekerja sama, dan menyelesaikan masalah.">Experiences shaping my communication, teamwork, and problem-solving approach.</p></div>
-<div class="timeline"><article class="experience"><div class="date">APR 2025 — MAY 2026</div><h3>Teaching & Media Support</h3><p>At Tadzkir Nur Ghazali — teaching, media activities, student support, and computer-center operations.</p></article><article class="experience"><div class="date">2026 — PRESENT</div><h3>Management Student</h3><p>MNC University — exploring management, collaboration, student initiatives, and practical project development.</p></article></div>
-</div></section>
+    <!-- Curated Works -->
+    <section id="works" class="py-24 px-6 bg-charcoal/50 border-t border-white/5">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+                <div>
+                    <span class="text-xs tracking-[0.25em] uppercase text-gold block mb-3">02 / Selected Works</span>
+                    <h2 class="font-serif text-3xl md:text-5xl font-normal">Curated Archive</h2>
+                </div>
+                <div class="flex flex-wrap gap-2 mt-6 md:mt-0" id="filter-buttons">
+                    <button onclick="filterWorks('all')" class="filter-btn active px-4 py-1.5 text-xs tracking-widest uppercase border border-gold bg-gold text-obsidian">All</button>
+                    <button onclick="filterWorks('branding')" class="filter-btn px-4 py-1.5 text-xs tracking-widest uppercase border border-white/15 text-ash hover:border-gold hover:text-gold transition">Branding</button>
+                    <button onclick="filterWorks('campaign')" class="filter-btn px-4 py-1.5 text-xs tracking-widest uppercase border border-white/15 text-ash hover:border-gold hover:text-gold transition">Key Visuals</button>
+                    <button onclick="filterWorks('photography')" class="filter-btn px-4 py-1.5 text-xs tracking-widest uppercase border border-white/15 text-ash hover:border-gold hover:text-gold transition">Photography</button>
+                </div>
+            </div>
 
-<section><div class="wrap"><div class="head"><div><div class="num">05 / TOOLKIT</div><h2>Tools & capabilities.</h2></div><p class="note">A growing toolkit. Always learning and improving.</p></div><div class="skills"><span class="skill">Adobe Photoshop</span><span class="skill">Premiere Pro</span><span class="skill">After Effects</span><span class="skill">Canva</span><span class="skill">Microsoft Excel</span><span class="skill">PowerPoint</span><span class="skill">Visual Communication</span><span class="skill">Content Creation</span><span class="skill">Project Planning</span><span class="skill">Sponsorship Proposal</span><span class="skill">HTML / CSS</span></div></div></section>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="works-grid">
+                <!-- Project 1 -->
+                <article class="luxury-card p-8 flex flex-col justify-between work-item" data-category="branding">
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="text-[11px] tracking-[0.2em] uppercase text-gold">Brand Identity & Merch</span>
+                            <span class="text-xs text-ash font-serif italic">2025</span>
+                        </div>
+                        <h3 class="font-serif text-2xl md:text-3xl mb-4 text-ivory">The First Dawn — Vanguard Generation</h3>
+                        <p class="text-sm text-ash font-light leading-relaxed mb-6">
+                            End-to-end graduation branding and commemorative merchandise suite for Ma'had At-Tadzkir Nur Ghazali (Class of 2025). Crafted luxury black-and-gold invitation cards, custom canvas tote bags, and ceramic mugs embodying cohort unity and prestige.
+                        </p>
+                    </div>
+                    <div class="pt-6 border-t border-white/5 flex justify-between items-center">
+                        <span class="text-[11px] tracking-wider uppercase text-ivory/60">Print &bull; Packaging &bull; Typography</span>
+                        <button onclick="openModal('The First Dawn — Vanguard Generation', 'Brand Identity & Commemorative Merchandise (2025)', 'Designed as appreciation gifts for honorable guests and graduates of Class of 2025 at Ma\'had At-Tadzkir Nur Ghazali. Included gold-foil style black invitation cards, custom tote bags, and ceramic mugs reflecting six years of collective resilience and achievement.')" class="text-xs tracking-[0.15em] uppercase text-gold hover:underline">
+                            Case Details &rarr;
+                        </button>
+                    </div>
+                </article>
 
-<section id="contact"><div class="wrap"><div class="contact"><div><div class="eyebrow">06 / LET'S CONNECT</div><h2 data-en="Have an idea?<br>Let's build it." data-id="Punya ide?<br>Mari wujudkan.">Have an idea?<br>Let's build it.</h2><p data-en="Open to learning, creative collaborations, meaningful projects, and conversations around business and digital innovation." data-id="Terbuka untuk belajar, kolaborasi kreatif, proyek bermakna, serta diskusi seputar bisnis dan inovasi digital.">Open to learning, creative collaborations, meaningful projects, and conversations around business and digital innovation.</p></div><div><a class="btn primary" href="mailto:adrieichard14@gmail.com">Email me ↗</a><p><a href="https://instagram.com/richrd.ad" target="_blank" rel="noopener">@richrd.ad on Instagram</a></p><p><a href="https://github.com/ricciel" target="_blank" rel="noopener">GitHub · @ricciel</a></p></div></div></div></section>
-</main>
-<footer><div class="wrap foot"><div>© <span id="year"></span> RICHARD ADRIEL. ALL RIGHTS RESERVED.</div><span>Designed as a living portfolio · Indonesia</span></div></footer>
-<script>
-let language="en";
-document.getElementById("lang").addEventListener("click",()=>{
- language=language==="en"?"id":"en";
- document.documentElement.lang=language;
- document.querySelectorAll("[data-en]").forEach(el=>{el.innerHTML=el.dataset[language]});
- document.getElementById("lang").textContent=language==="en"?"ID / EN":"EN / ID";
-});
-document.getElementById("year").textContent=new Date().getFullYear();
-</script>
+                <!-- Project 2 -->
+                <article class="luxury-card p-8 flex flex-col justify-between work-item" data-category="campaign">
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="text-[11px] tracking-[0.2em] uppercase text-gold">Key Visual & Digital Manipulation</span>
+                            <span class="text-xs text-ash font-serif italic">2024 – 2025</span>
+                        </div>
+                        <h3 class="font-serif text-2xl md:text-3xl mb-4 text-ivory">Lentera Festival VIXXI & Event Series</h3>
+                        <p class="text-sm text-ash font-light leading-relaxed mb-6">
+                            Lead visual direction and promotional poster campaigns for major institutional festivals, sports championships (Valor), and cultural assemblies. Built with dynamic photo compositing, gold-textured typography, and multi-platform social assets.
+                        </p>
+                    </div>
+                    <div class="pt-6 border-t border-white/5 flex justify-between items-center">
+                        <span class="text-[11px] tracking-wider uppercase text-ivory/60">Photoshop &bull; Compositing &bull; Campaign</span>
+                        <button onclick="openModal('Lentera Festival VIXXI & Event Series', 'Lead Key Visual & Promotional Direction (2024–2025)', 'Comprehensive poster and digital campaign series covering Lentera Festival VIXXI, Valor Sports Competition, Jejak Juang Persaudaraan, and seasonal institutional announcements. Engineered for maximum visual impact across print banners and social feeds.')" class="text-xs tracking-[0.15em] uppercase text-gold hover:underline">
+                            Case Details &rarr;
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="luxury-card p-8 flex flex-col justify-between work-item" data-category="branding">
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="text-[11px] tracking-[0.2em] uppercase text-gold">Commercial Packaging</span>
+                            <span class="text-xs text-ash font-serif italic">2025</span>
+                        </div>
+                        <h3 class="font-serif text-2xl md:text-3xl mb-4 text-ivory">Premium Catfish Powder — Retail Pouch</h3>
+                        <p class="text-sm text-ash font-light leading-relaxed mb-6">
+                            Commercial 250g pouch packaging concept for a hygienic, high-protein nutritional food product. Balanced clear industrial product communication with gold-accented retail shelf appeal.
+                        </p>
+                    </div>
+                    <div class="pt-6 border-t border-white/5 flex justify-between items-center">
+                        <span class="text-[11px] tracking-wider uppercase text-ivory/60">Product Mockup &bull; Retail Design</span>
+                        <button onclick="openModal('Premium Catfish Powder — Retail Pouch', 'Commercial Packaging Concept (250g)', 'Designed a retail-ready stand-up pouch emphasizing hygiene, high protein content, and nutritional versatility, elevated with a gold-tier brand badge to position the product in premium consumer segments.')" class="text-xs tracking-[0.15em] uppercase text-gold hover:underline">
+                            Case Details &rarr;
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Project 4 -->
+                <article class="luxury-card p-8 flex flex-col justify-between work-item" data-category="photography">
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="text-[11px] tracking-[0.2em] uppercase text-gold">Visual Journalism & Color Grading</span>
+                            <span class="text-xs text-ash font-serif italic">2023 – 2026</span>
+                        </div>
+                        <h3 class="font-serif text-2xl md:text-3xl mb-4 text-ivory">Stage, Cultural & Documentary Archive</h3>
+                        <p class="text-sm text-ash font-light leading-relaxed mb-6">
+                            Curated event photography and multi-frame editorial layouts documenting theatrical performances, traditional arts, and formal institutional ceremonies across Pondok Pesantren Rafah and At-Tadzkir.
+                        </p>
+                    </div>
+                    <div class="pt-6 border-t border-white/5 flex justify-between items-center">
+                        <span class="text-[11px] tracking-wider uppercase text-ivory/60">Lightroom &bull; Premiere Pro &bull; Curation</span>
+                        <button onclick="openModal('Stage, Cultural & Documentary Archive', 'Event Photography & Visual Documentation (2023–2026)', 'Directed photo and video coverage for large-scale stage productions, traditional dance performances, and academic milestones. Post-processed in Adobe Lightroom with cohesive cinematic color grading for official publications.')" class="text-xs tracking-[0.15em] uppercase text-gold hover:underline">
+                            Case Details &rarr;
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Leadership -->
+    <section id="experience" class="py-24 px-6 border-t border-white/5">
+        <div class="max-w-6xl mx-auto">
+            <span class="text-xs tracking-[0.25em] uppercase text-gold block mb-3">03 / Leadership & Track Record</span>
+            <h2 class="font-serif text-3xl md:text-5xl font-normal mb-16">Experience & Education</h2>
+
+            <div class="space-y-12 border-l border-gold/30 pl-8 ml-2">
+                <div class="relative">
+                    <span class="w-3 h-3 rounded-full bg-gold absolute -left-[38.5px] top-1.5"></span>
+                    <span class="text-xs tracking-[0.2em] uppercase text-gold">Apr 2025 – Apr 2026</span>
+                    <h3 class="font-serif text-2xl text-ivory mt-1">Media Staff, Educator & Student Mentor</h3>
+                    <p class="text-sm text-ash mb-4">Pondok Pesantren At Tadzkir Nur Ghazali — Tangerang</p>
+                    <ul class="text-sm text-ivory/75 font-light space-y-2 list-disc list-inside">
+                        <li>Directed visual documentation and designed promotional posters, flyers, and campaign assets for institutional events.</li>
+                        <li>Delivered structured classroom instruction, academic assessments, and student character mentorship.</li>
+                    </ul>
+                </div>
+
+                <div class="relative">
+                    <span class="w-3 h-3 rounded-full bg-gold/60 absolute -left-[38.5px] top-1.5"></span>
+                    <span class="text-xs tracking-[0.2em] uppercase text-gold">2023 – 2024</span>
+                    <h3 class="font-serif text-2xl text-ivory mt-1">Head of Photography & Documentation Staff</h3>
+                    <p class="text-sm text-ash mb-4">Organisasi Santri Pondok Pesantren Rafah</p>
+                    <ul class="text-sm text-ivory/75 font-light space-y-2 list-disc list-inside">
+                        <li>Managed institutional photo/video archives and produced visual publication materials for campus-wide events.</li>
+                        <li>Awarded recognition for excellence in Photography & Documentation leadership.</li>
+                    </ul>
+                </div>
+
+                <div class="relative">
+                    <span class="w-3 h-3 rounded-full bg-white/30 absolute -left-[38.5px] top-1.5"></span>
+                    <span class="text-xs tracking-[0.2em] uppercase text-ash">Academic Foundation</span>
+                    <h3 class="font-serif text-2xl text-ivory mt-1">Management Undergraduate & Pesantren Alumni</h3>
+                    <p class="text-sm text-ash">MNC University (Management) &bull; Pondok Pesantren Rafah (2019–2025) &bull; SD Cinta Kasih Tzu Chi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Footer -->
+    <footer id="contact" class="py-24 px-6 bg-charcoal border-t border-gold/20">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="text-xs tracking-[0.25em] uppercase text-gold block mb-4">04 / Inquiries & Collaborations</span>
+            <h2 class="font-serif text-4xl md:text-6xl font-normal mb-6">Let's Build Something <span class="italic gold-gradient">Timeless.</span></h2>
+            <p class="text-ash font-light max-w-xl mx-auto mb-12 text-sm md:text-base">
+                Available for brand identity projects, visual direction, event media management, and creative collaborations.
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-4 mb-16">
+                <a href="mailto:adrielchard14@gmail.com" class="px-6 py-3 bg-surface border border-white/10 hover:border-gold text-xs tracking-[0.2em] uppercase transition">
+                    adrielchard14@gmail.com
+                </a>
+                <a href="https://wa.me/6285161141250" target="_blank" class="px-6 py-3 bg-surface border border-white/10 hover:border-gold text-xs tracking-[0.2em] uppercase transition">
+                    WhatsApp: +62 851-6114-1250
+                </a>
+                <a href="https://instagram.com/richrd.ad" target="_blank" class="px-6 py-3 bg-surface border border-white/10 hover:border-gold text-xs tracking-[0.2em] uppercase transition">
+                    IG: @richrd.ad
+                </a>
+                <a href="https://instagram.com/retentionrd_" target="_blank" class="px-6 py-3 bg-surface border border-white/10 hover:border-gold text-xs tracking-[0.2em] uppercase transition">
+                    Archive: @retentionrd_
+                </a>
+            </div>
+
+            <p class="text-[11px] tracking-[0.25em] uppercase text-ash/60">
+                &copy; 2026 Richard Adriel Wong &nbsp;&bull;&nbsp; Jakarta, Indonesia
+            </p>
+        </div>
+    </footer>
+
+    <!-- Case Detail Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-6 modal-backdrop">
+        <div class="bg-charcoal border border-gold/40 max-w-lg w-full p-8 relative">
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-ash hover:text-gold text-xl">&times;</button>
+            <span id="modal-sub" class="text-[11px] tracking-[0.2em] uppercase text-gold block mb-2"></span>
+            <h3 id="modal-title" class="font-serif text-3xl text-ivory mb-4"></h3>
+            <p id="modal-desc" class="text-sm text-ivory/80 font-light leading-relaxed mb-8"></p>
+            <div class="flex justify-between items-center pt-4 border-t border-white/10">
+                <a href="PORT (2).pdf" target="_blank" class="text-xs tracking-[0.15em] uppercase text-gold hover:underline">
+                    View Visuals in PDF &rarr;
+                </a>
+                <button onclick="closeModal()" class="px-5 py-2 border border-white/20 text-xs uppercase tracking-widest hover:border-gold">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function filterWorks(category) {
+            const items = document.querySelectorAll('.work-item');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-gold', 'text-obsidian', 'border-gold');
+                btn.classList.add('border-white/15', 'text-ash');
+            });
+            event.target.classList.add('bg-gold', 'text-obsidian', 'border-gold');
+            event.target.classList.remove('border-white/15', 'text-ash');
+
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function openModal(title, sub, desc) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-sub').textContent = sub;
+            document.getElementById('modal-desc').textContent = desc;
+            const modal = document.getElementById('project-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
 </body>
 </html>
